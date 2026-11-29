@@ -237,10 +237,10 @@
     "title": "Always",
     "artist": "Kuraki Mai",
     "releasedOn": "2001-06-06",
-    "durationMs": 248150,
+    "durationMs": 248890,
     "audioUrls": [
       "https://cns-24c.pages.dev/m/ed/ed-12.mp3",
-      "https://archive.org/download/ending_201802/12%20-%20Always%20-%20Kuraki%20Mai.mp3"
+      "https://archive.org/download/ending_201802/ed-12.mp3"
     ],
     "artworkUrls": [
       "https://cns-24c.pages.dev/p2/ed/ed-12.webp",
@@ -1137,13 +1137,13 @@
     "id": "ed-55",
     "kind": "ending",
     "number": 55,
-    "title": "Togetsukyō ~Kimi Omou~",
+    "title": "Togetsukyo ~Kimi Omou~",
     "artist": "Kuraki Mai",
     "releasedOn": "2017-04-12",
-    "durationMs": 246200,
+    "durationMs": 247930,
     "audioUrls": [
       "https://cns-24c.pages.dev/m/ed/ed-55.mp3",
-      "https://archive.org/download/ending_201802/55%20-%20Togetsukyo%CC%84%20~Kimi%20Omou~%20-%20Kuraki%20Mai.mp3"
+      "https://archive.org/download/ending_201802/ed-55.mp3"
     ],
     "artworkUrls": [
       "https://cns-24c.pages.dev/p2/ed/ed-55.webp",
