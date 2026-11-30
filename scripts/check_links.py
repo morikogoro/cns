@@ -1,10 +1,11 @@
 #!/usr/bin/env python3
-"""Check that every audio, artwork and video link in the catalog still works.
+"""Check that every audio, artwork, video and lyrics link in the catalog works.
 
-Each link gets a GET whose body is never read. Hosts that support ranges send
-one byte; Cloudflare Pages ignores the range and leaves Content-Length off HEAD
-responses, so HEAD would not give a size. Copies of the same file on different
-hosts must also have the same size.
+Each link gets a GET whose body is not read, except for the first bytes of a
+lyrics file, which show its format. Hosts that support ranges send only the
+bytes asked for; Cloudflare Pages ignores the range and leaves Content-Length
+off HEAD responses, so HEAD would not give a size. Copies of the same file on
+different hosts must also have the same size.
 
 Only the Python standard library is needed. Nothing is changed or uploaded.
 
@@ -39,11 +40,22 @@ DEFAULT_WORKERS = 8
 # this round, so a host that is down can't use up the job's time limit.
 HOST_DOWN_AFTER = 20
 
-# field: (label, Content-Type prefix, required on every track)
+
+@dataclass(frozen=True)
+class Kind:
+    label: str
+    mime: str = ""  # Content-Type prefix, empty for any type
+    magic: bytes = b""  # first bytes of the file, empty for any content
+    required: bool = False  # on every track
+    min_links: int = 2
+
+
 FIELDS = {
-    "audioUrls": ("audio", "audio/", True),
-    "artworkUrls": ("artwork", "image/", True),
-    "videoUrls": ("video", "video/", False),
+    "audioUrls": Kind("audio", mime="audio/", required=True),
+    "artworkUrls": Kind("artwork", mime="image/", required=True),
+    "videoUrls": Kind("video", mime="video/"),
+    # Encrypted, on one host, with no usual Content-Type.
+    "lyricsUrls": Kind("lyrics", magic=b"CNL1", min_links=1),
 }
 
 BROKEN = "🔴 All links broken"
@@ -70,8 +82,7 @@ class Result:
 class Entry:
     track: str
     title: str
-    label: str
-    mime: str
+    kind: Kind
     urls: list
 
 
@@ -97,13 +108,16 @@ def load_entries(folder):
         for name in [group["file"] for group in manifest["groups"]]:
             for track in read_json(folder / name):
                 track_id, title = track["id"], track.get("title", "")
-                for field, (label, mime, required) in FIELDS.items():
+                for field, kind in FIELDS.items():
                     urls = track.get(field) or []
-                    if not urls and not required:
+                    if not urls and not kind.required:
                         continue
-                    entry = Entry(track_id, title, label, mime, urls)
-                    if len(urls) < 2:
-                        note = f"{len(urls)} link(s), expected at least 2"
+                    entry = Entry(track_id, title, kind, urls)
+                    if len(urls) < kind.min_links:
+                        note = (
+                            f"{len(urls)} link(s), "
+                            f"expected at least {kind.min_links}"
+                        )
                         problems.append((CATALOG, entry, note))
                     if len(set(urls)) != len(urls):
                         problems.append((CATALOG, entry, "same link listed twice"))
@@ -128,7 +142,7 @@ def file_size(response):
     return int(value) if value.isdigit() else None
 
 
-def check(url, mime):
+def check(url, kind):
     if not url.startswith("https://"):
         return Result(False, "not https")
     request = urllib.request.Request(
@@ -136,7 +150,7 @@ def check(url, mime):
         headers={
             "User-Agent": USER_AGENT,
             "Accept-Encoding": "identity",
-            "Range": "bytes=0-0",
+            "Range": f"bytes=0-{max(len(kind.magic), 1) - 1}",
         },
     )
     try:
@@ -145,9 +159,11 @@ def check(url, mime):
                 return Result(False, "redirects to a non-https link")
             if response.status not in (200, 206):
                 return Result(False, f"HTTP {response.status}")
-            kind = response.headers.get("Content-Type", "").split(";")[0].strip()
-            if not kind.lower().startswith(mime):
-                return Result(False, f"wrong type ({kind or 'none'})")
+            mime = response.headers.get("Content-Type", "").split(";")[0].strip()
+            if not mime.lower().startswith(kind.mime):
+                return Result(False, f"wrong type ({mime or 'none'})")
+            if kind.magic and response.read(len(kind.magic)) != kind.magic:
+                return Result(False, "wrong content")
             size = file_size(response)
             if size == 0:
                 return Result(False, "empty file")
@@ -168,7 +184,7 @@ def check(url, mime):
 
 
 def check_host(host, jobs):
-    """One round over a host's links. jobs: list of (url, mime)."""
+    """One round over a host's links. jobs: list of (url, kind)."""
     lock = threading.Lock()
     failures = 0
 
@@ -189,7 +205,7 @@ def check_host(host, jobs):
 def check_all(entries):
     results = {}
     # dict.fromkeys drops repeated links and keeps the catalog order.
-    pending = list(dict.fromkeys((u, e.mime) for e in entries for u in e.urls))
+    pending = list(dict.fromkeys((u, e.kind) for e in entries for u in e.urls))
     for wait in (0, *RETRY_WAITS):
         if wait:
             print(f"Retrying {len(pending)} link(s) in {wait}s", flush=True)
@@ -209,7 +225,7 @@ def check_all(entries):
 def find_problems(entries, results):
     problems, unknown_sizes = [], 0
     for entry in entries:
-        found = [results[(url, entry.mime)] for url in entry.urls]
+        found = [results[(url, entry.kind)] for url in entry.urls]
         hosts = [host_of(url) for url in entry.urls]
         good = [result for result in found if result.ok]
         if len(good) < len(found):
@@ -252,7 +268,7 @@ def text_report(problems, results, unknown_sizes):
         rows = [(entry, note) for found, entry, note in problems if found == level]
         if rows:
             lines += ["", f"{level}: {len(rows)}"]
-            lines += [f"  {e.track} {e.label} ({e.title}) - {n}" for e, n in rows]
+            lines += [f"  {e.track} {e.kind.label} ({e.title}) - {n}" for e, n in rows]
     return "\n".join(lines)
 
 
@@ -274,7 +290,7 @@ def markdown_report(problems, results, unknown_sizes):
             lines += ["", f"### {level}: {len(rows)}", ""]
             lines += ["| Track | Title | File | Details |", "|---|---|---|---|"]
             for entry, note in rows:
-                cells = (entry.track, entry.title, entry.label, note)
+                cells = (entry.track, entry.title, entry.kind.label, note)
                 lines.append("| " + " | ".join(map(cell, cells)) + " |")
     return "\n".join(lines)
 
