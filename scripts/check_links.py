@@ -2,7 +2,7 @@
 """Check that every audio, artwork, video and lyrics link in the catalog works.
 
 Each link gets a GET whose body is not read, except for the first bytes of a
-lyrics file, which show its format. Hosts that support ranges send only the
+song or lyrics file, which show its format. Hosts that support ranges send only the
 bytes asked for; Cloudflare Pages ignores the range and leaves Content-Length
 off HEAD responses, so HEAD would not give a size. Copies of the same file on
 different hosts must also have the same size.
@@ -51,9 +51,10 @@ class Kind:
 
 
 FIELDS = {
-    "audioUrls": Kind("audio", mime="audio/", required=True),
+    # Songs (.cnm) and videos (.cnv) are encrypted, with no usual Content-Type.
+    "audioUrls": Kind("audio", magic=b"CNS1", required=True),
     "artworkUrls": Kind("artwork", mime="image/", required=True),
-    "videoUrls": Kind("video", mime="video/"),
+    "videoUrls": Kind("video", magic=b"CNS1"),
     # Encrypted, on one host, with no usual Content-Type.
     "lyricsUrls": Kind("lyrics", magic=b"CNL1", min_links=1),
 }
