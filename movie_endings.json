@@ -14,7 +14,10 @@
       "https://cns-24c.pages.dev/p2/med/movie-ed-1.webp",
       "https://archive.org/download/p2_202611/movie-ed-1.webp"
     ],
-    "kind": "movieEnding"
+    "kind": "movieEnding",
+    "lyricsUrls": [
+      "https://cns-24c.pages.dev/l/med/movie-ed-1-83ed3bdf.cnl"
+    ]
   },
   {
     "id": "movie-ed-2",
@@ -31,7 +34,10 @@
       "https://cns-24c.pages.dev/p2/med/movie-ed-2.webp",
       "https://archive.org/download/p2_202611/movie-ed-2.webp"
     ],
-    "kind": "movieEnding"
+    "kind": "movieEnding",
+    "lyricsUrls": [
+      "https://cns-24c.pages.dev/l/med/movie-ed-2-d8bc453b.cnl"
+    ]
   },
   {
     "id": "movie-ed-3",
@@ -48,7 +54,10 @@
       "https://cns-24c.pages.dev/p2/med/movie-ed-3.webp",
       "https://archive.org/download/p2_202611/movie-ed-3.webp"
     ],
-    "kind": "movieEnding"
+    "kind": "movieEnding",
+    "lyricsUrls": [
+      "https://cns-24c.pages.dev/l/med/movie-ed-3-ac0dbf9d.cnl"
+    ]
   },
   {
     "id": "movie-ed-4",
@@ -65,7 +74,10 @@
       "https://cns-24c.pages.dev/p2/med/movie-ed-4.webp",
       "https://archive.org/download/p2_202611/movie-ed-4.webp"
     ],
-    "kind": "movieEnding"
+    "kind": "movieEnding",
+    "lyricsUrls": [
+      "https://cns-24c.pages.dev/l/med/movie-ed-4-1865b6d5.cnl"
+    ]
   },
   {
     "id": "movie-ed-5",
@@ -82,7 +94,10 @@
       "https://cns-24c.pages.dev/p2/med/movie-ed-5.webp",
       "https://archive.org/download/p2_202611/movie-ed-5.webp"
     ],
-    "kind": "movieEnding"
+    "kind": "movieEnding",
+    "lyricsUrls": [
+      "https://cns-24c.pages.dev/l/med/movie-ed-5-58cd5233.cnl"
+    ]
   },
   {
     "id": "movie-ed-6",
@@ -99,7 +114,10 @@
       "https://cns-24c.pages.dev/p2/med/movie-ed-6.webp",
       "https://archive.org/download/p2_202611/movie-ed-6.webp"
     ],
-    "kind": "movieEnding"
+    "kind": "movieEnding",
+    "lyricsUrls": [
+      "https://cns-24c.pages.dev/l/med/movie-ed-6-c271d9b4.cnl"
+    ]
   },
   {
     "id": "movie-ed-7",
@@ -116,7 +134,10 @@
       "https://cns-24c.pages.dev/p2/med/movie-ed-7.webp",
       "https://archive.org/download/p2_202611/movie-ed-7.webp"
     ],
-    "kind": "movieEnding"
+    "kind": "movieEnding",
+    "lyricsUrls": [
+      "https://cns-24c.pages.dev/l/med/movie-ed-7-74b5a526.cnl"
+    ]
   },
   {
     "id": "movie-ed-8",
@@ -133,7 +154,10 @@
       "https://cns-24c.pages.dev/p2/med/movie-ed-8.webp",
       "https://archive.org/download/p2_202611/movie-ed-8.webp"
     ],
-    "kind": "movieEnding"
+    "kind": "movieEnding",
+    "lyricsUrls": [
+      "https://cns-24c.pages.dev/l/med/movie-ed-8-2370fe36.cnl"
+    ]
   },
   {
     "id": "movie-ed-9",
@@ -150,7 +174,10 @@
       "https://cns-24c.pages.dev/p2/med/movie-ed-9.webp",
       "https://archive.org/download/p2_202611/movie-ed-9.webp"
     ],
-    "kind": "movieEnding"
+    "kind": "movieEnding",
+    "lyricsUrls": [
+      "https://cns-24c.pages.dev/l/med/movie-ed-9-6641515a.cnl"
+    ]
   },
   {
     "id": "movie-ed-10",
@@ -167,7 +194,10 @@
       "https://cns-24c.pages.dev/p2/med/movie-ed-10.webp",
       "https://archive.org/download/p2_202611/movie-ed-10.webp"
     ],
-    "kind": "movieEnding"
+    "kind": "movieEnding",
+    "lyricsUrls": [
+      "https://cns-24c.pages.dev/l/med/movie-ed-10-73bc1f96.cnl"
+    ]
   },
   {
     "id": "movie-ed-11",
@@ -184,7 +214,10 @@
       "https://cns-24c.pages.dev/p2/med/movie-ed-11.webp",
       "https://archive.org/download/p2_202611/movie-ed-11.webp"
     ],
-    "kind": "movieEnding"
+    "kind": "movieEnding",
+    "lyricsUrls": [
+      "https://cns-24c.pages.dev/l/med/movie-ed-11-15a73ecc.cnl"
+    ]
   },
   {
     "id": "movie-ed-12",
@@ -201,7 +234,10 @@
       "https://cns-24c.pages.dev/p2/med/movie-ed-12.webp",
       "https://archive.org/download/p2_202611/movie-ed-12.webp"
     ],
-    "kind": "movieEnding"
+    "kind": "movieEnding",
+    "lyricsUrls": [
+      "https://cns-24c.pages.dev/l/med/movie-ed-12-b775898d.cnl"
+    ]
   },
   {
     "id": "movie-ed-13",
@@ -218,7 +254,10 @@
       "https://cns-24c.pages.dev/p2/med/movie-ed-13.webp",
       "https://archive.org/download/p2_202611/movie-ed-13.webp"
     ],
-    "kind": "movieEnding"
+    "kind": "movieEnding",
+    "lyricsUrls": [
+      "https://cns-24c.pages.dev/l/med/movie-ed-13-9f8ece1b.cnl"
+    ]
   },
   {
     "id": "movie-ed-14",
@@ -235,7 +274,10 @@
       "https://cns-24c.pages.dev/p2/med/movie-ed-14.webp",
       "https://archive.org/download/p2_202611/movie-ed-14.webp"
     ],
-    "kind": "movieEnding"
+    "kind": "movieEnding",
+    "lyricsUrls": [
+      "https://cns-24c.pages.dev/l/med/movie-ed-14-beedbc70.cnl"
+    ]
   },
   {
     "id": "movie-ed-15",
@@ -252,7 +294,10 @@
       "https://cns-24c.pages.dev/p2/med/movie-ed-15.webp",
       "https://archive.org/download/p2_202611/movie-ed-15.webp"
     ],
-    "kind": "movieEnding"
+    "kind": "movieEnding",
+    "lyricsUrls": [
+      "https://cns-24c.pages.dev/l/med/movie-ed-15-e4005260.cnl"
+    ]
   },
   {
     "id": "movie-ed-16",
@@ -269,7 +314,10 @@
       "https://cns-24c.pages.dev/p2/med/movie-ed-16.webp",
       "https://archive.org/download/p2_202611/movie-ed-16.webp"
     ],
-    "kind": "movieEnding"
+    "kind": "movieEnding",
+    "lyricsUrls": [
+      "https://cns-24c.pages.dev/l/med/movie-ed-16-508eed5d.cnl"
+    ]
   },
   {
     "id": "movie-ed-17",
@@ -286,7 +334,10 @@
       "https://cns-24c.pages.dev/p2/med/movie-ed-17.webp",
       "https://archive.org/download/p2_202611/movie-ed-17.webp"
     ],
-    "kind": "movieEnding"
+    "kind": "movieEnding",
+    "lyricsUrls": [
+      "https://cns-24c.pages.dev/l/med/movie-ed-17-311a53fc.cnl"
+    ]
   },
   {
     "id": "movie-ed-18",
@@ -303,7 +354,10 @@
       "https://cns-24c.pages.dev/p2/med/movie-ed-18.webp",
       "https://archive.org/download/p2_202611/movie-ed-18.webp"
     ],
-    "kind": "movieEnding"
+    "kind": "movieEnding",
+    "lyricsUrls": [
+      "https://cns-24c.pages.dev/l/med/movie-ed-18-23843acc.cnl"
+    ]
   },
   {
     "id": "movie-ed-19",
@@ -320,7 +374,10 @@
       "https://cns-24c.pages.dev/p2/med/movie-ed-19.webp",
       "https://archive.org/download/p2_202611/movie-ed-19.webp"
     ],
-    "kind": "movieEnding"
+    "kind": "movieEnding",
+    "lyricsUrls": [
+      "https://cns-24c.pages.dev/l/med/movie-ed-19-ac8d58b0.cnl"
+    ]
   },
   {
     "id": "movie-ed-20",
@@ -337,7 +394,10 @@
       "https://cns-24c.pages.dev/p2/med/movie-ed-20.webp",
       "https://archive.org/download/p2_202611/movie-ed-20.webp"
     ],
-    "kind": "movieEnding"
+    "kind": "movieEnding",
+    "lyricsUrls": [
+      "https://cns-24c.pages.dev/l/med/movie-ed-20-c944129f.cnl"
+    ]
   },
   {
     "id": "movie-ed-21",
@@ -354,7 +414,10 @@
       "https://cns-24c.pages.dev/p2/med/movie-ed-21.webp",
       "https://archive.org/download/p2_202611/movie-ed-21.webp"
     ],
-    "kind": "movieEnding"
+    "kind": "movieEnding",
+    "lyricsUrls": [
+      "https://cns-24c.pages.dev/l/med/movie-ed-21-185dceda.cnl"
+    ]
   },
   {
     "id": "movie-ed-22",
@@ -371,7 +434,10 @@
       "https://cns-24c.pages.dev/p2/med/movie-ed-22.webp",
       "https://archive.org/download/p2_202611/movie-ed-22.webp"
     ],
-    "kind": "movieEnding"
+    "kind": "movieEnding",
+    "lyricsUrls": [
+      "https://cns-24c.pages.dev/l/med/movie-ed-22-48e56e30.cnl"
+    ]
   },
   {
     "id": "movie-ed-23",
@@ -388,7 +454,10 @@
       "https://cns-24c.pages.dev/p2/med/movie-ed-23.webp",
       "https://archive.org/download/p2_202611/movie-ed-23.webp"
     ],
-    "kind": "movieEnding"
+    "kind": "movieEnding",
+    "lyricsUrls": [
+      "https://cns-24c.pages.dev/l/med/movie-ed-23-c00e1d63.cnl"
+    ]
   },
   {
     "id": "movie-ed-24",
@@ -405,7 +474,10 @@
       "https://cns-24c.pages.dev/p2/med/movie-ed-24.webp",
       "https://archive.org/download/p2_202611/movie-ed-24.webp"
     ],
-    "kind": "movieEnding"
+    "kind": "movieEnding",
+    "lyricsUrls": [
+      "https://cns-24c.pages.dev/l/med/movie-ed-24-79938b61.cnl"
+    ]
   },
   {
     "id": "movie-ed-25",
@@ -422,7 +494,10 @@
       "https://cns-24c.pages.dev/p2/med/movie-ed-25.webp",
       "https://archive.org/download/p2_202611/movie-ed-25.webp"
     ],
-    "kind": "movieEnding"
+    "kind": "movieEnding",
+    "lyricsUrls": [
+      "https://cns-24c.pages.dev/l/med/movie-ed-25-c18e51a3.cnl"
+    ]
   },
   {
     "id": "movie-ed-26",
@@ -439,7 +514,10 @@
       "https://cns-24c.pages.dev/p2/med/movie-ed-26.webp",
       "https://archive.org/download/p2_202611/movie-ed-26.webp"
     ],
-    "kind": "movieEnding"
+    "kind": "movieEnding",
+    "lyricsUrls": [
+      "https://cns-24c.pages.dev/l/med/movie-ed-26-f34918c7.cnl"
+    ]
   },
   {
     "id": "movie-ed-27",
@@ -456,7 +534,10 @@
       "https://cns-24c.pages.dev/p2/med/movie-ed-27.webp",
       "https://archive.org/download/p2_202611/movie-ed-27.webp"
     ],
-    "kind": "movieEnding"
+    "kind": "movieEnding",
+    "lyricsUrls": [
+      "https://cns-24c.pages.dev/l/med/movie-ed-27-86be90c9.cnl"
+    ]
   },
   {
     "id": "movie-ed-28",
@@ -473,7 +554,10 @@
       "https://cns-24c.pages.dev/p2/med/movie-ed-28.webp",
       "https://archive.org/download/p2_202611/movie-ed-28.webp"
     ],
-    "kind": "movieEnding"
+    "kind": "movieEnding",
+    "lyricsUrls": [
+      "https://cns-24c.pages.dev/l/med/movie-ed-28-2c160561.cnl"
+    ]
   },
   {
     "id": "movie-ed-29",
@@ -490,6 +574,9 @@
       "https://cns-24c.pages.dev/p2/med/movie-ed-29.webp",
       "https://archive.org/download/p2_202611/movie-ed-29.webp"
     ],
-    "kind": "movieEnding"
+    "kind": "movieEnding",
+    "lyricsUrls": [
+      "https://cns-24c.pages.dev/l/med/movie-ed-29-01966be4.cnl"
+    ]
   }
 ]
